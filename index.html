@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulador Agrinho 2026 - Horta Mandala</title>
+    <style>
+        :root {
+            --verde-agro: #2d5a27;
+            --terra: #795548;
+            --grama: #8bc34a;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f1f8e9;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            color: var(--verde-agro);
+            margin-bottom: 30px;
+        }
+
+        /* Estilização da Mandala */
+        .mandala-container {
+            position: relative;
+            width: 400px;
+            height: 400px;
+            background-color: var(--grama);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border: 10px solid var(--terra);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+
+        .anel {
+            position: absolute;
+            border-radius: 50%;
+            border: 2px dashed rgba(255,255,255,0.5);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: all 0.3s;
+        }
+
+        .anel:hover {
+            background-color: rgba(255,255,255,0.2);
+            cursor: pointer;
+        }
+
+        .anel-externo { width: 350px; height: 350px; z-index: 1; }
+        .anel-medio { width: 220px; height: 220px; z-index: 2; background-color: #aed581; }
+        .anel-central { width: 100px; height: 100px; z-index: 3; background-color: #c5e1a5; border: 3px solid #558b2f; }
+
+        /* Painel de Controle */
+        .painel {
+            margin-top: 30px;
+            padding: 20px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            width: 80%;
+            max-width: 600px;
+        }
+
+        .botoes {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin-top: 10px;
+        }
+
+        button {
+            padding: 10px 15px;
+            border: none;
+            border-radius: 5px;
+            background-color: var(--verde-agro);
+            color: white;
+            cursor: pointer;
+        }
+
+        button:hover { background-color: #1b3d17; }
+
+        .info-sustentavel {
+            margin-top: 15px;
+            font-weight: bold;
+            color: #d32f2f; /* Começa vermelho (baixa sustentabilidade) */
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Simulador de Horta Mandala</h1>
+        <p>Agro Forte, Futuro Sustentável - Equilíbrio Total</p>
+    </header>
+
+    <div class="mandala-container" id="mandala">
+        <div class="anel anel-externo" onclick="plantar('externo')"></div>
+        <div class="anel anel-medio" onclick="plantar('medio')"></div>
+        <div class="anel anel-central" onclick="plantar('central')"></div>
+    </div>
+
+    <div class="painel">
+        <h3>Controle de Plantio</h3>
+        <p>Clique em um círculo da mandala para simular o plantio.</p>
+        <div id="status" class="info-sustentavel">Status: Horta Vazia (Risco de Pragas Alto)</div>
+        
+        <div class="botoes">
+            <button onclick="resetar()">Limpar Horta</button>
+        </div>
+    </div>
+
+    <script>
+        let plantas = { externo: false, medio: false, central: false };
+
+        function plantar(tipo) {
+            plantas[tipo] = true;
+            atualizarStatus();
+            alert("Você plantou no círculo " + tipo + "!");
+        }
+
+        function atualizarStatus() {
+            const statusDiv = document.getElementById('status');
+            const total = Object.values(plantas).filter(p => p).length;
+
+            if (total === 1) {
+                statusDiv.innerText = "Status: Monocultura (Uso de defensivos necessário)";
+                statusDiv.style.color = "#fbc02d";
+            } else if (total === 2) {
+                statusDiv.innerText = "Status: Diversidade Média (Pouca Toxicidade)";
+                statusDiv.style.color = "#8bc34a";
+            } else if (total === 3) {
+                statusDiv.innerText = "Status: Equilíbrio Sustentável (Zero Química!)";
+                statusDiv.style.color = "#2d5a27";
+            }
+        }
+
+        function resetar() {
+            plantas = { externo: false, medio: false, central: false };
+            document.getElementById('status').innerText = "Status: Horta Vazia (Risco de Pragas Alto)";
+            document.getElementById('status').style.color = "#d32f2f";
+        }
+    </script>
+
+</body>
+</html>
